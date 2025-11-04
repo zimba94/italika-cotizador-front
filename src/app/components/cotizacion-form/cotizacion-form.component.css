@@ -1,0 +1,60 @@
+.cotizacion-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* izquierda form, derecha resultado */
+    gap: 16px;
+    align-items: start;
+    /* alinea arriba ambos cards */
+}
+
+.result-card {
+    position: sticky;
+    /* se mantiene visible al hacer scroll */
+    top: 16px;
+    background: #f3f8ee;
+    /* tono suave similar a tu captura */
+}
+
+.form-card {
+    max-width: 600px;
+    margin: 10px auto;
+    padding: 30px;
+}
+
+.full-width {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+button {
+    margin-top: 10px;
+}
+
+.resultado {
+    margin-top: 30px;
+    padding: 10px;
+    background-color: #f1f8e9;
+    border-radius: 8px;
+}
+
+.precio-box {
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 35px;
+}
+
+
+
+@media (max-width: 900px) {
+    .cotizacion-layout {
+        grid-template-columns: 1fr;
+        /* una sola columna */
+    }
+
+    .result-card {
+        position: static;
+        /* comportamiento normal en mobile */
+    }
+}

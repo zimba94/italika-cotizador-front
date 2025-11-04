@@ -1,0 +1,68 @@
+<div class="cotizacion-layout">
+    <mat-card class="form-card">
+        <h2>Generar Cotización</h2>
+
+        <form (ngSubmit)="generarCotizacion()" #form="ngForm">
+
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Modelo</mat-label>
+                <mat-select [(ngModel)]="cotizacion.modeloId" name="modeloId"
+                    (selectionChange)="onChangeModelo($event.value)" required>
+                    <mat-option *ngFor="let m of modelos" [value]="m.id">{{ m.nombre }}</mat-option>
+                </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Versión</mat-label>
+                <mat-select [(ngModel)]="cotizacion.versionId" name="versionId"
+                    (selectionChange)="onChangeVersion($event.value)" required>
+                    <mat-option *ngFor="let v of versiones" [value]="v.id">
+                        {{ v.nombre }}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+            <div *ngIf="precioVersionSeleccionada !== null" class="precio-box">
+                <b>Precio:</b>
+                {{ precioVersionSeleccionada | currency }}
+            </div>
+
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Nombre del cliente</mat-label>
+                <input matInput [(ngModel)]="cotizacion.nombreCliente" name="nombreCliente" required />
+            </mat-form-field>
+
+
+
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Teléfono</mat-label>
+                <input matInput [(ngModel)]="cotizacion.telefonoCliente" name="telefonoCliente" required />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Correo</mat-label>
+                <input matInput type="email" [(ngModel)]="cotizacion.correoCliente" name="correoCliente" required />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Meses de financiamiento</mat-label>
+                <mat-select [(ngModel)]="cotizacion.mesesFinanciamiento" name="mesesFinanciamiento">
+                    <mat-option [value]="24">24 meses</mat-option>
+                    <mat-option [value]="36">36 meses</mat-option>
+                    <mat-option [value]="48">48 meses</mat-option>
+                    <mat-option [value]="60">60 meses</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <button mat-raised-button color="primary" type="submit">
+                Generar Cotización
+            </button>
+        </form>
+    </mat-card>
+    <div *ngIf="resultado" class="resultado result-card">
+        <h3>Resultado</h3>
+        <p><b>Modelo:</b> {{ resultado.modelo }}</p>
+        <p><b>Versión:</b> {{ resultado.version }}</p>
+        <p><b>Costo Total:</b> {{ resultado.costoTotal | currency }}</p>
+        <p><b>Enganche:</b> {{ resultado.enganche | currency }}</p>
+        <p><b>Tasa Anual:</b> {{ resultado.tasaAnual }}%</p>
+    </div>
+</div>
